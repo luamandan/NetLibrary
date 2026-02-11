@@ -17,13 +17,7 @@ Data types received via type():
     table - Includes Color()
 
 Serverside Example:
-netSys[ ply ][ key ] = {
-    Value = value,
-    Received = {
-        [ 1 ] = player1,
-        [ 2 ] = player2,
-    }
-}
+netSys[ ply:SteamID64() ][ "PlayerName" ] = "Dan"
 -------------------------------------------------------------------]]--
 
 --Define our netmessages.
