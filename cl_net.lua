@@ -100,3 +100,16 @@ net.Receive( "netSys_UpdateKey", function()
     netSys[ sID ][ sKey ] = value
 
 end )
+
+--Receive our remove player netmessage.
+net.Receive( "netSys_RemovePlayer", function()
+
+    --Read our received values.
+    local sID = net.ReadString()
+
+    --Remove the player from our netSys variable if they exist.
+    if( netSys[ sID ] )then
+        netSys[ sID ] = nil
+    end
+
+end )

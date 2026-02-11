@@ -23,6 +23,7 @@ netSys[ ply:SteamID64() ][ "PlayerName" ] = "Dan"
 --Define our netmessages.
 util.AddNetworkString( "netSys_Update" )
 util.AddNetworkString( "netSys_UpdateKey" )
+util.AddNetworkString( "netSys_RemovePlayer")
 
 --Define how many keys (players) we will send per chunk on an initial spawn.
 --If we start to experience issues with sending too much data at once, we can lower this value to send in smaller chunks.
@@ -121,5 +122,10 @@ hook.Add( "PlayerDisconnected", "netSys_PlayerDisconnected", function( ply )
 
     --Remove the player from our netvar table.
     netSys[ ply:SteamID64() ] = nil
+
+    --Broadcast the key removal to all players.
+    net.Start( "netSys_RemovePlayer" )
+        net.WriteString( ply:SteamID64() )
+    net.Broadcast()
 
 end )
