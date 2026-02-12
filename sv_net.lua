@@ -41,7 +41,22 @@ function PLAYER:GetNetVar( key )
 end
 
 --Metafunction for setting a player netvar.
-function PLAYER:SetNetVar( key, value )
+function PLAYER:SetNetVar( key, value, personal )
+
+    --If this is a personal netvar (no other players should receive this netvar).
+    if( personal )then
+
+        --Send the netvar to the player only.
+        net.Start( "netSys_UpdateKey" )
+            net.WriteString( self:SteamID64() )
+            net.WriteString( key )
+            netFuncs.WriteDyn( value )
+        net.Send( self )
+
+        --Return here so we don't set this netvar for other players.
+        return
+
+    end
 
     --If a key for this player does not exist in our netvar table.
     if( !netSys[ self:SteamID64() ] )then
